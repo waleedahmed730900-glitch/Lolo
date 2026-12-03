@@ -90,6 +90,111 @@ def _styles():
     .status-dot { width:7px; height:7px; border-radius:50%; background:#72c6a0; display:inline-block; }
     .footer { color:#657181; font-size:.72rem; letter-spacing:.02em; padding-top:5px; }
     .empty-state { border:1px dashed #34404d; background:#111720; border-radius:12px; padding:22px; color:#9ba6b4; }
+
+    /* Motion system: subtle entrance, depth and tactile hover feedback */
+    @keyframes lolo-rise {
+      from { opacity:0; transform:translate3d(0,22px,0) scale(.985); filter:blur(3px); }
+      to   { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+    }
+    @keyframes lolo-glow {
+      0%,100% { opacity:.35; transform:scale(.96); }
+      50% { opacity:.75; transform:scale(1.06); }
+    }
+    @keyframes lolo-sheen {
+      0% { background-position:180% 0; }
+      100% { background-position:-180% 0; }
+    }
+    @keyframes lolo-float {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-7px); }
+    }
+    .main .block-container > div { animation:lolo-rise .62s cubic-bezier(.2,.75,.25,1) both; }
+    .main .block-container > div:nth-child(2) { animation-delay:.06s; }
+    .main .block-container > div:nth-child(3) { animation-delay:.12s; }
+    .main .block-container > div:nth-child(4) { animation-delay:.18s; }
+    .hero {
+      isolation:isolate;
+      box-shadow:0 18px 55px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.045);
+      transform:perspective(1000px) rotateX(.35deg);
+      transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    .hero:hover {
+      transform:perspective(1000px) rotateX(0deg) translateY(-3px);
+      border-color:#566273;
+      box-shadow:0 25px 65px rgba(0,0,0,.34), 0 0 38px rgba(215,168,110,.07);
+    }
+    .hero:before {
+      content:""; position:absolute; z-index:-1; width:360px; height:360px;
+      right:8%; top:-235px; border-radius:50%;
+      background:radial-gradient(circle,rgba(215,168,110,.17),rgba(215,168,110,0) 68%);
+      animation:lolo-glow 7s ease-in-out infinite;
+      pointer-events:none;
+    }
+    .hero:after { animation:lolo-float 8s ease-in-out infinite; }
+    .module-card {
+      transform:perspective(900px) rotateX(0deg) translateY(0);
+      transform-style:preserve-3d;
+      box-shadow:0 8px 22px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.025);
+      transition:transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s ease,
+                 box-shadow .28s ease, background .28s ease;
+      animation:lolo-rise .7s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .module-card:nth-child(1) { animation-delay:.08s; }
+    .module-card:nth-child(2) { animation-delay:.16s; }
+    .module-card:nth-child(3) { animation-delay:.24s; }
+    .module-card:hover {
+      transform:perspective(900px) rotateX(2deg) translateY(-7px) scale(1.012);
+      border-color:rgba(215,168,110,.58);
+      background:linear-gradient(145deg,#1b2531,#141a23);
+      box-shadow:0 20px 38px rgba(0,0,0,.32), 0 0 24px rgba(215,168,110,.07);
+    }
+    .module-num { transition:letter-spacing .25s ease,color .25s ease; }
+    .module-card:hover .module-num { letter-spacing:.2em; color:#f0c795; }
+    .workflow { transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+    .workflow:hover { transform:translateY(-3px); border-color:#526071; box-shadow:0 12px 28px rgba(0,0,0,.2); }
+    div.stButton > button, div.stDownloadButton > button,
+    [data-testid="stFormSubmitButton"] button {
+      position:relative; overflow:hidden;
+      box-shadow:0 5px 16px rgba(215,168,110,.10);
+      transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+    }
+    div.stButton > button:hover, div.stDownloadButton > button:hover,
+    [data-testid="stFormSubmitButton"] button:hover {
+      transform:translateY(-2px);
+      box-shadow:0 9px 23px rgba(215,168,110,.2);
+    }
+    [data-testid="stMetric"] {
+      transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+    }
+    [data-testid="stMetric"]:hover {
+      transform:translateY(-4px);
+      border-color:#536071;
+      box-shadow:0 14px 28px rgba(0,0,0,.22);
+    }
+    [data-testid="stExpander"], [data-testid="stForm"] {
+      box-shadow:0 8px 25px rgba(0,0,0,.12);
+      transition:border-color .22s ease,box-shadow .22s ease;
+    }
+    [data-testid="stExpander"]:hover { border-color:#465363; }
+    [data-testid="stTextInput"] input:focus, [data-testid="stTextArea"] textarea:focus {
+      border-color:#d7a86e !important;
+      box-shadow:0 0 0 1px rgba(215,168,110,.18),0 0 20px rgba(215,168,110,.06) !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+      transition:background .2s ease,color .2s ease,transform .2s ease;
+      border-radius:8px; padding:5px 7px;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+      background:#1b2430; color:#f0c795; transform:translateX(3px);
+    }
+    /* Respect device accessibility settings */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:.01ms !important; animation-iteration-count:1 !important;
+        transition-duration:.01ms !important; scroll-behavior:auto !important;
+      }
+    }
+
     @media(max-width:760px) {
       .block-container { padding:1.2rem 1rem 2rem; }
       h1 { font-size:1.75rem !important; }
